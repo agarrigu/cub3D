@@ -6,14 +6,14 @@
 /*   By: algarrig <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/08/20 17:46:51 by algarrig          #+#    #+#             */
-/*   Updated: 2024/08/20 18:54:23 by algarrig         ###   ########.fr       */
+/*   Updated: 2024/08/22 17:27:37 by algarrig         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <stdint.h>
 #include <stdlib.h>
-#include "ft.h"
-#include "internal_types.h"
+#include "../ft.h"
+#include "../internal_types.h"
 
 static const char	*tf_notstrchr(const char *s, int (*f)(int))
 {
@@ -22,7 +22,7 @@ static const char	*tf_notstrchr(const char *s, int (*f)(int))
 	return (s);
 }
 
-int	ft_extract_texture_path(const char *s, const char **config_member)
+static int	tf_extrct_texture_path(const char *s, const char **config_member)
 {
 	const char	*texture_path;
 	const char	*it;
@@ -40,14 +40,14 @@ int	ft_extract_texture_path(const char *s, const char **config_member)
 	return (0);
 }
 
-static int	tf_extract_color(const char **s, uint8_t *color)
+static int	tf_extract_color(const char **s, uint32_t *rgb, int shift)
 {
 	char		*colorvalue;
+	size_t		len;
 	const char	*it;
 	int			n;
-	size_t		len;
 
-	it = tf_notstrchr(it, &ft_isdigit);
+	it = tf_notstrchr(*s, &ft_isdigit);
 	len = it - *s;
 	if (len > 3 || !len)
 		return (-1);
@@ -56,27 +56,27 @@ static int	tf_extract_color(const char **s, uint8_t *color)
 	free(colorvalue);
 	if (n > 255 || n < 0)
 		return (-1);
-	*color = n;
+	*rgb |= n << shift;
 	*s += len;
 	return (0);
 }
 
-int	ft_extract_rgb(const char *s, uint8_t *r, uint8_t *g, uint8_t *b)
+static int	tf_extrct_rgb(const char *s, uint32_t *rgb)
 {
 	s = tf_notstrchr(s, &ft_isspace);
-	if (-1 == tf_extract_color(&s, r))
+	if (-1 == tf_extract_color(&s, rgb, 16))
 		return (-1);
 	s = tf_notstrchr(s, &ft_isspace);
 	if (*s++ != ',')
 		return (-1);
 	s = tf_notstrchr(s, &ft_isspace);
-	if (-1 == tf_extract_color(&s, g))
+	if (-1 == tf_extract_color(&s, rgb, 8))
 		return (-1);
 	s = tf_notstrchr(s, &ft_isspace);
 	if (*s++ != ',')
 		return (-1);
 	s = tf_notstrchr(s, &ft_isspace);
-	if (-1 == tf_extract_color(&s, g))
+	if (-1 == tf_extract_color(&s, rgb, 0))
 		return (-1);
 	s = tf_notstrchr(s, &ft_isspace);
 	if (*s && ft_isblank(*s))
@@ -87,25 +87,28 @@ int	ft_extract_rgb(const char *s, uint8_t *r, uint8_t *g, uint8_t *b)
 int	ft_extract_config(t_config *config, const char *line)
 {
 	if (0 == ft_strncmp("NO", line, 2) && !config->no_wall_texture_path
-		&& ft_extract_texture_path(line + 3, &config->no_wall_texture_path))
+		&& 0 == tf_extrct_texture_path(line + 3, &config->no_wall_texture_path))
 		return (0);
 	else if (0 == ft_strncmp("SO", line, 2) && !config->so_wall_texture_path
-		&& ft_extract_texture_path(line + 3, &config->so_wall_texture_path))
+		&& 0 == tf_extrct_texture_path(line + 3, &config->so_wall_texture_path))
 		return (0);
 	else if (0 == ft_strncmp("EA", line, 2) && !config->ea_wall_texture_path
-		&& ft_extract_texture_path(line + 3, &config->ea_wall_texture_path))
+		&& 0 == tf_extrct_texture_path(line + 3, &config->ea_wall_texture_path))
 		return (0);
 	else if (0 == ft_strncmp("WE", line, 2) && !config->we_wall_texture_path
-		&& ft_extract_texture_path(line + 3, &config->we_wall_texture_path))
+		&& 0 == tf_extrct_texture_path(line + 3, &config->we_wall_texture_path))
 		return (0);
-	else if (0 == ft_strncmp("F", line, 1) && !config->floor_r
-		&& ft_extract_rgb(line + 2,
-			&config->floor_r, &config->floor_g, &config->floor_b))
+	else if (0 == ft_strncmp("F", line, 1) && !config->floor_color_set
+		&& 0 == tf_extrct_rgb(line + 2, &config->floor_color))
+	{
+		config->floor_color_set = true;
 		return (0);
-	else if (0 == ft_strncmp("C", line, 1) && !config->ceiling_r
-		&& ft_extract_rgb(line + 2,
-			&config->floor_r, &config->floor_g, &config->floor_b))
+	}
+	else if (0 == ft_strncmp("C", line, 1) && !config->ceiling_color_set
+		&& 0 == tf_extrct_rgb(line + 2, &config->ceiling_color))
+	{
+		config->ceiling_color_set = true;
 		return (0);
-	else
-		return (-1);
+	}
+	return (-1);
 }

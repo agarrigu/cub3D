@@ -1,0 +1,5 @@
+a.out
+cub3d
+db_cub3d
+*.o
+.gdb_history

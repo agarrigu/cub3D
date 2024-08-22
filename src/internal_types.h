@@ -6,13 +6,15 @@
 /*   By: algarrig <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/08/20 12:29:27 by algarrig          #+#    #+#             */
-/*   Updated: 2024/08/20 15:55:43 by algarrig         ###   ########.fr       */
+/*   Updated: 2024/08/22 16:41:28 by algarrig         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef INTERNAL_TYPES_H
 # define INTERNAL_TYPES_H
+# define C3D_BLOCK_SIZE 64
 # include <stdint.h>
+# include <stdbool.h>
 
 typedef struct s_config
 {
@@ -20,12 +22,10 @@ typedef struct s_config
 	const char	*so_wall_texture_path;
 	const char	*we_wall_texture_path;
 	const char	*ea_wall_texture_path;
-	uint8_t		floor_r;
-	uint8_t		floor_g;
-	uint8_t		floor_b;
-	uint8_t		ceiling_r;
-	uint8_t		ceiling_g;
-	uint8_t		ceiling_b;
+	uint32_t	floor_color;
+	uint32_t	ceiling_color;
+	bool		floor_color_set;
+	bool		ceiling_color_set;
 }	t_config;
 
 typedef struct s_map

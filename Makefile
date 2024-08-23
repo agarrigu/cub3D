@@ -6,7 +6,7 @@
 #    By: srodrigo <srodrigo@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/03/21 11:02:43 by algarrig          #+#    #+#              #
-#    Updated: 2024/08/22 17:30:15 by algarrig         ###   ########.fr        #
+#    Updated: 2024/08/22 21:12:24 by algarrig         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -25,7 +25,8 @@ files = \
   cleaners/clean_config.c \
   cub3d.c \
   file_parser/file_parser.c \
-  file_parser/file_parser_util.c \
+  file_parser/file_parser_config_util.c \
+  file_parser/file_parser_map_util.c \
 # mainfiles
 
 

@@ -6,7 +6,7 @@
 /*   By: algarrig <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/08/20 12:25:08 by algarrig          #+#    #+#             */
-/*   Updated: 2024/08/22 17:28:19 by algarrig         ###   ########.fr       */
+/*   Updated: 2024/08/23 12:27:34 by algarrig         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,8 +21,22 @@
 
 static int	tf_parse_map(int fd, t_map *map)
 {
-	(void) fd;
-	(void) map;
+	char		*line;
+	t_list		*lst;
+
+	line = ft_strdup("\n");
+	lst = NULL;
+	while (*line == '\n' && (free(line), 42))
+		line = ft_get_next_line(fd);
+	while (line)
+	{
+		ft_lstadd_back(&lst, ft_lstnew(line));
+		line = ft_get_next_line(fd);
+	}
+	map->mapv = ft_extract_map(lst);
+	ft_lstclear(&lst, &ft_clear_void);
+	if (!ft_map_is_valid(map))
+		return (-1);
 	return (0);
 }
 
@@ -59,17 +73,18 @@ int	ft_parse_file(const char *path, t_map *map, t_config *config)
 	int		fd;
 	int		ret;
 
+	ft_bzero(config, sizeof(*config));
+	ft_bzero(map, sizeof(*map));
 	ret = 0;
 	fd = open(path, O_RDONLY);
 	if (-1 == fd)
 		return (perror("Error\nWhile trying to open .cub file\n"), -1);
-	ft_bzero(config, sizeof(*config));
 	if (-1 == tf_parse_config(fd, config))
 	{
 		ft_putstr_fd("Error\nWhile trying to parse .cub file's config.\n", 2);
 		ret = -1;
 	}
-	if (-1 == tf_parse_map(fd, map))
+	else if (-1 == tf_parse_map(fd, map))
 	{
 		ft_putstr_fd("Error\nWhile trying to parse .cub file's map.\n", 2);
 		ret = -1;

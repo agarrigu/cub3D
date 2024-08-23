@@ -6,7 +6,7 @@
 /*   By: algarrig <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/08/20 13:49:29 by algarrig          #+#    #+#             */
-/*   Updated: 2024/08/22 17:39:34 by algarrig         ###   ########.fr       */
+/*   Updated: 2024/08/23 12:18:32 by algarrig         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,5 +31,6 @@ int	main(int argc, char **argv)
 	ft_parse_file(argv[1], &map, &config);
 	tf_loop(&map, &config);
 	ft_clean_config(&config);
+	ft_freesplit((char **)map.mapv);
 	return (0);
 }

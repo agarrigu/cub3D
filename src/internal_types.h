@@ -30,8 +30,8 @@ typedef struct s_config
 
 typedef struct s_coord
 {
-	uint32_t	x;
-	uint32_t	y;
+	float	x;
+	float	y;
 }	t_coord;
 
 typedef struct s_player

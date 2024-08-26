@@ -6,7 +6,7 @@
 /*   By: algarrig <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/10/30 10:45:02 by algarrig          #+#    #+#             */
-/*   Updated: 2024/08/22 20:59:56 by algarrig         ###   ########.fr       */
+/*   Updated: 2024/08/26 17:30:54 by algarrig         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,9 +60,11 @@ char		*ft_substr(const char *s, unsigned int start, size_t len);
 int			ft_strcmp(const char *s1, const char *s2);
 int			ft_stris(char *s, int (*is)(int c));
 int			ft_strncmp(const char *s1, const char *s2, size_t n);
+int			ft_stronly(const char *s, const char *set);
 size_t		ft_strlcat(char *dst, const char *src, size_t size);
 size_t		ft_strlcpy(char *dst, const char *src, size_t size);
 size_t		ft_strlen(const char *s);
+size_t		ft_strspn(const char *s, const char *accept);
 
 /* mem utils */
 int			ft_memcmp(const void *s1, const void *s2, size_t n);

@@ -6,7 +6,7 @@
 /*   By: algarrig <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/08/20 12:25:08 by algarrig          #+#    #+#             */
-/*   Updated: 2024/08/23 12:27:34 by algarrig         ###   ########.fr       */
+/*   Updated: 2024/08/26 18:40:59 by algarrig         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,9 +33,11 @@ static int	tf_parse_map(int fd, t_map *map)
 		ft_lstadd_back(&lst, ft_lstnew(line));
 		line = ft_get_next_line(fd);
 	}
-	map->mapv = ft_extract_map(lst);
+	map->mapv = ft_extract_map(lst, &map->w, &map->h);
 	ft_lstclear(&lst, &ft_clear_void);
-	if (!ft_map_is_valid(map))
+	if (!ft_map_valid_chars(map)
+		|| !ft_map_one_play(map)
+		|| !ft_map_valid_layout(map))
 		return (-1);
 	return (0);
 }

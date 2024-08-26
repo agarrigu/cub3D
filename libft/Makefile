@@ -83,7 +83,9 @@ fts		= \
   ft_strncmp \
   ft_strndup \
   ft_strnstr \
+  ft_stronly \
   ft_strrchr \
+  ft_strspn \
   ft_strtrim \
   ft_substr \
   ft_tolower \

@@ -11,13 +11,13 @@
 #                                                                              #
 # **************************************************************************** #
 
-bin="./cub3d"
+bin="./db_cub3d"
 
 if [[ ! -f $bin ]]; then
 	echo
 	echo 'no cub3d binary found, runing make'
 	
-	make
+	make debug
 fi
 
 run_test()

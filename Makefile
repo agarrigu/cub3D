@@ -6,7 +6,7 @@
 #    By: srodrigo <srodrigo@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/03/21 11:02:43 by algarrig          #+#    #+#              #
-#    Updated: 2024/08/22 21:12:24 by algarrig         ###   ########.fr        #
+#    Updated: 2024/08/26 14:34:46 by algarrig         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -40,7 +40,7 @@ OBJ		= $(SRC:.c=.o)
 
 all: $(NAME)
 
-debug: $(DBNAME)
+debug: all $(DBNAME)
 
 $(NAME): $(OBJ) $(LFTDIR)/$(LFT)
 	$(CC) $(CFLAGS) $^ $(LDLIB) -o $@

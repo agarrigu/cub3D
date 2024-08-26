@@ -47,6 +47,7 @@ fts		= \
   ft_lstlast \
   ft_lstmap \
   ft_lstnew \
+  ft_lstsize \
   ft_memchr \
   ft_memcmp \
   ft_memcpy \
@@ -80,8 +81,8 @@ fts		= \
   ft_strlen \
   ft_strmapi \
   ft_strncmp \
-  ft_strnstr \
   ft_strndup \
+  ft_strnstr \
   ft_strrchr \
   ft_strtrim \
   ft_substr \
@@ -92,7 +93,7 @@ OBJ		= $(addsuffix .o,$(fts))
 DBOBJ	= $(addsuffix db.o,$(fts))
 
 all: $(NAME)
-
+	
 debug: $(DBNAME)
 
 $(NAME): $(OBJ)

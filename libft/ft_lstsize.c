@@ -6,15 +6,15 @@
 /*   By: algarrig <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/11/16 19:16:46 by algarrig          #+#    #+#             */
-/*   Updated: 2023/11/20 13:18:46 by algarrig         ###   ########.fr       */
+/*   Updated: 2024/08/22 21:00:32 by algarrig         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft.h"
 
-int	ft_lstsize(t_list *lst)
+size_t	ft_lstsize(t_list *lst)
 {
-	int	count;
+	size_t	count;
 
 	count = 0;
 	while (lst)

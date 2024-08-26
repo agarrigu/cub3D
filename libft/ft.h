@@ -6,7 +6,7 @@
 /*   By: algarrig <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/10/30 10:45:02 by algarrig          #+#    #+#             */
-/*   Updated: 2024/08/20 15:16:20 by algarrig         ###   ########.fr       */
+/*   Updated: 2024/08/22 20:59:56 by algarrig         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -90,7 +90,7 @@ int			ft_printstr(const char *s);
 int			ft_printf(const char *format, ...);
 
 /* list utils */
-int			ft_lstsize(t_list *lst);
+size_t		ft_lstsize(t_list *lst);
 t_list		*ft_lstlast(t_list *lst);
 t_list		*ft_lstmap(t_list *lst, void *(*f)(void *), void (*del)(void *));
 t_list		*ft_lstnew(void *data);
@@ -100,7 +100,7 @@ void		ft_lstclear(t_list **lst, void (*del)(void *));
 void		ft_lstdelone(t_list *lst, void (*del)(void *));
 
 /* dlist utils */
-int			ft_dlstsize(t_dlist *lst);
+size_t		ft_dlstsize(t_dlist *lst);
 t_dlist		*ft_dlstlast(t_dlist *lst);
 t_dlist		*ft_dlstmap(t_dlist *lst, void *(*f)(void *), void (*del)(void *));
 t_dlist		*ft_dlstnew(void *data);

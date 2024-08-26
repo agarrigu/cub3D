@@ -6,18 +6,45 @@
 /*   By: algarrig <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/08/20 12:25:08 by algarrig          #+#    #+#             */
-/*   Updated: 2024/08/26 18:40:59 by algarrig         ###   ########.fr       */
+/*   Updated: 2024/08/26 21:01:22 by algarrig         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
+#include <math.h>
 #include <fcntl.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <unistd.h>
 #include <stdbool.h>
-#include "../internal_types.h"
 #include "../ft.h"
+#include "../internal_types.h"
 #include "file_parser_util.h"
+
+t_player	ft_extract_player(const t_map *map)
+{
+	uint32_t	i;
+	uint32_t	j;
+	float		direction;
+	int			flag;
+
+	i = 0;
+	direction = 0;
+	flag = 1;
+	while (flag && ++i < map->h)
+	{
+		j = 0;
+		while (flag && ++j < map->w)
+			if (ft_iscardir(map->mapv[i][j]))
+				flag = 0;
+	}
+	if (map->mapv[i][j] == 'S')
+		direction = M_PI_2;
+	else if (map->mapv[i][j] == 'W')
+		direction = M_PI;
+	else if (map->mapv[i][j] == 'N')
+		direction = (M_PI * 3) / 2;
+	return ((t_player){(t_coord){i + .5, j + .5}, direction});
+}
 
 static int	tf_parse_map(int fd, t_map *map)
 {

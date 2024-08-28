@@ -6,15 +6,15 @@
 /*   By: algarrig <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/08/20 13:49:29 by algarrig          #+#    #+#             */
-/*   Updated: 2024/08/28 15:44:32 by algarrig         ###   ########.fr       */
+/*   Updated: 2024/08/28 17:12:07 by algarrig         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
+#include <stdlib.h>
 #include "cleaners.h"
 #include "file_parser.h"
 #include "ft.h"
-#include "mlx.h"
-#include <stdlib.h>
+#include "internal_types.h"
 
 static int	tf_loop(t_hook_params *hp)
 {

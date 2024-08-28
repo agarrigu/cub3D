@@ -6,7 +6,7 @@
 /*   By: srodrigo <srodrigo@student.42.fr>		  +#+  +:+	   +#+		*/
 /*												+#+#+#+#+#+   +#+		   */
 /*   Created: 2024/08/20 12:29:27 by algarrig		  #+#	#+#			 */
-/*   Updated: 2024/08/28 15:04:05 by algarrig         ###   ########.fr       */
+/*   Updated: 2024/08/28 17:11:17 by algarrig         ###   ########.fr       */
 /*																			*/
 /* ************************************************************************** */
 
@@ -15,6 +15,8 @@
 # define C3D_BLOCK_SIZE 64
 # include <stdint.h>
 # include <stdbool.h>
+# include "../minilibx-linux/mlx.h"
+# include "../minilibx-linux/mlx_int.h"
 
 typedef uint32_t	t_argb;
 
@@ -53,8 +55,8 @@ typedef struct s_hook_params
 {
 	void		*mlx;
 	void		*win;
-	void		*win_surface;
-	void		*wall_textures;
+	t_img		*win_surface;
+	t_img		*wall_textures;
 	t_map		*map;
 	t_argb		floor_color;
 	t_argb		ceiling_color;

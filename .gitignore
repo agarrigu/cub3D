@@ -4,4 +4,4 @@ db_cub3d
 *.o
 .gdb_history
 libft/libft.a
-test
+minilibx-linux/libmlx.a

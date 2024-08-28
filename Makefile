@@ -6,7 +6,7 @@
 #    By: srodrigo <srodrigo@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/03/21 11:02:43 by algarrig          #+#    #+#              #
-#    Updated: 2024/08/28 14:30:54 by algarrig         ###   ########.fr        #
+#    Updated: 2024/08/28 19:05:14 by srodrigo         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -30,6 +30,8 @@ files = \
   file_parser/file_parser_config_util.c \
   file_parser/file_parser_map_util.c \
   file_parser/file_parser_map_util_util.c \
+  key_handlers/key_handlers.c \
+  utils/utils.c
 # mainfiles
 
 

@@ -5,3 +5,4 @@ db_cub3d
 .gdb_history
 libft/libft.a
 minilibx-linux/libmlx.a
+.vscode/settings.json

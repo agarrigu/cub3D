@@ -13,6 +13,9 @@
 #ifndef INTERNAL_TYPES_H
 # define INTERNAL_TYPES_H
 # define C3D_BLOCK_SIZE 64
+# define WIN_WIDTH		1680
+# define WIN_HEIGHT		993
+# define FOV			60
 # include <stdint.h>
 # include <stdbool.h>
 # include "../minilibx-linux/mlx.h"
@@ -55,7 +58,7 @@ typedef struct s_hook_params
 {
 	void		*mlx;
 	void		*win;
-	t_img		*win_surface;
+	t_img		*img;
 	t_img		*wall_textures;
 	t_map		*map;
 	t_argb		floor_color;

@@ -6,7 +6,7 @@
 /*   By: algarrig <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/08/20 13:49:29 by algarrig          #+#    #+#             */
-/*   Updated: 2024/08/26 21:07:28 by algarrig         ###   ########.fr       */
+/*   Updated: 2024/08/28 13:56:04 by algarrig         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,8 +30,8 @@ int	main(int argc, char **argv)
 
 	if (argc != 2)
 		return (ft_putstr_fd("Error\nMust pass one .cub file as arg\n", 2), 1);
-	ft_parse_file(argv[1], &map, &config);
-	player = ft_extract_player(&map);
+	if (0 == ft_parse_file(argv[1], &map, &config))
+		player = ft_extract_player(&map);
 	(void) player;
 	tf_loop(&map, &config);
 	ft_clean_config(&config);

@@ -6,7 +6,7 @@
 /*   By: algarrig <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/08/20 12:25:08 by algarrig          #+#    #+#             */
-/*   Updated: 2024/08/26 21:01:22 by algarrig         ###   ########.fr       */
+/*   Updated: 2024/08/28 13:50:16 by algarrig         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,9 +33,12 @@ t_player	ft_extract_player(const t_map *map)
 	while (flag && ++i < map->h)
 	{
 		j = 0;
-		while (flag && ++j < map->w)
+		while (flag && j < map->w)
+		{
 			if (ft_iscardir(map->mapv[i][j]))
 				flag = 0;
+			++j;
+		}
 	}
 	if (map->mapv[i][j] == 'S')
 		direction = M_PI_2;

@@ -6,7 +6,7 @@
 #    By: srodrigo <srodrigo@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/03/21 11:02:43 by algarrig          #+#    #+#              #
-#    Updated: 2024/08/26 19:15:36 by algarrig         ###   ########.fr        #
+#    Updated: 2024/08/28 14:30:54 by algarrig         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -17,8 +17,10 @@ CFLAGS	= -Wall -Wextra -Werror
 DBFLAGS	= $(CFLAGS) -ggdb3
 LFT		= libft.a
 DBLFT	= dblibft.a
+MLX		= libmlx.a
 LFTDIR	= libft
-LDLIB	= -lft -L$(LFTDIR)
+MLXDIR	= minilibx-linux
+LDLIB	= -lft -lmlx -lXext -lX11 -lm -L$(LFTDIR) -L$(MLXDIR)
 MAKE 	= make --no-print-directory
 
 files = \
@@ -43,10 +45,10 @@ all: $(NAME)
 
 debug: re $(DBNAME)
 
-$(NAME): $(OBJ) $(LFTDIR)/$(LFT)
+$(NAME): $(OBJ) $(LFTDIR)/$(LFT) $(MLXDIR)/$(MLX)
 	$(CC) $(CFLAGS) $^ $(LDLIB) -o $@
 
-$(DBNAME): $(SRC) $(LFTDIR)/$(DBLFT)
+$(DBNAME): $(SRC) $(LFTDIR)/$(DBLFT) $(MLXDIR)/$(MLX)
 	$(CC) $(DBFLAGS) $^ $(LDLIB) -o $@
 
 $(LFTDIR)/$(LFT): $(LFTDIR)
@@ -55,9 +57,13 @@ $(LFTDIR)/$(LFT): $(LFTDIR)
 $(LFTDIR)/$(DBLFT): $(LFTDIR)
 	$(MAKE) $(DBLFT) -C $(LFTDIR)
 
+$(MLXDIR)/$(MLX):
+	$(MAKE) -C $(MLXDIR)
+
 clean:
 	$(RM) $(OBJ)
 	$(MAKE) clean -C $(LFTDIR)
+	$(MAKE) clean -C $(MLXDIR)
 	
 fclean: clean
 	$(MAKE) fclean -C $(LFTDIR)

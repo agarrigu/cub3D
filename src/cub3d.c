@@ -6,7 +6,7 @@
 /*   By: algarrig <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/08/20 13:49:29 by algarrig          #+#    #+#             */
-/*   Updated: 2024/08/28 22:29:39 by algarrig         ###   ########.fr       */
+/*   Updated: 2024/08/28 22:55:42 by algarrig         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,10 +37,12 @@ int	main(int argc, char **argv)
 	hp.map = &map;
 	hp.mlx = mlx_init();
 	hp.wall_textures = ft_create_wall_texture(hp.mlx, &config);
+	hp.floor_color = config.floor_color;
+	hp.ceiling_color = config.ceiling_color;
+	ft_clean_config(&config);
 	tf_loop(&hp);
 	mlx_destroy_image(hp.mlx, hp.wall_textures);
 	(mlx_destroy_display(hp.mlx), free(hp.mlx));
-	ft_clean_config(&config);
 	ft_freesplit((char **)map.mapv);
 	return (0);
 }

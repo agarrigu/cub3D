@@ -6,7 +6,7 @@
 #    By: srodrigo <srodrigo@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/03/21 11:02:43 by algarrig          #+#    #+#              #
-#    Updated: 2024/08/28 14:30:54 by algarrig         ###   ########.fr        #
+#    Updated: 2024/08/28 18:41:47 by algarrig         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -26,6 +26,7 @@ MAKE 	= make --no-print-directory
 files = \
   cleaners/clean_config.c \
   cub3d.c \
+  file_parser/extract_wall_textures.c \
   file_parser/file_parser.c \
   file_parser/file_parser_config_util.c \
   file_parser/file_parser_map_util.c \

@@ -6,13 +6,19 @@
 /*   By: srodrigo <srodrigo@student.42.fr>		  +#+  +:+	   +#+		*/
 /*												+#+#+#+#+#+   +#+		   */
 /*   Created: 2024/08/20 12:29:27 by algarrig		  #+#	#+#			 */
-/*   Updated: 2024/08/28 17:11:17 by algarrig         ###   ########.fr       */
+/*   Updated: 2024/08/28 18:29:28 by algarrig         ###   ########.fr       */
 /*																			*/
 /* ************************************************************************** */
 
 #ifndef INTERNAL_TYPES_H
 # define INTERNAL_TYPES_H
 # define C3D_BLOCK_SIZE 64
+# define C3D_TEXTURE_SIZE 64
+# define C3D_PIXEL_WIDTH 4
+# define EAST_OFFSET	0
+# define SOUTH_OFFSET	64
+# define WEST_OFFSET	128
+# define NORTH_OFFSET	192
 # include <stdint.h>
 # include <stdbool.h>
 # include "../minilibx-linux/mlx.h"

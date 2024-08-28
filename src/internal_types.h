@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*																			*/
 /*														:::	  ::::::::   */
-/*   internal_types.h								   :+:	  :+:	:+:   */
+/*   internal_types.h                                   :+:      :+:    :+:   */
 /*													+:+ +:+		 +:+	 */
 /*   By: srodrigo <srodrigo@student.42.fr>		  +#+  +:+	   +#+		*/
 /*												+#+#+#+#+#+   +#+		   */
 /*   Created: 2024/08/20 12:29:27 by algarrig		  #+#	#+#			 */
-/*   Updated: 2024/08/22 17:49:28 by srodrigo		 ###   ########.fr	   */
+/*   Updated: 2024/08/28 15:04:05 by algarrig         ###   ########.fr       */
 /*																			*/
 /* ************************************************************************** */
 
@@ -16,14 +16,16 @@
 # include <stdint.h>
 # include <stdbool.h>
 
+typedef uint32_t	t_argb;
+
 typedef struct s_config
 {
 	const char	*no_wall_texture_path;
 	const char	*so_wall_texture_path;
 	const char	*we_wall_texture_path;
 	const char	*ea_wall_texture_path;
-	uint32_t	floor_color;
-	uint32_t	ceiling_color;
+	t_argb		floor_color;
+	t_argb		ceiling_color;
 	bool		floor_color_set;
 	bool		ceiling_color_set;
 }	t_config;
@@ -46,5 +48,17 @@ typedef struct s_map
 	uint32_t	h;
 	const char	**mapv;
 }	t_map;
+
+typedef struct s_hook_params
+{
+	void		*mlx;
+	void		*win;
+	void		*win_surface;
+	void		*wall_textures;
+	t_map		*map;
+	t_argb		floor_color;
+	t_argb		ceiling_color;
+	t_player	player;
+}	t_hook_params;
 
 #endif /* !INTERNAL_TYPES_H */

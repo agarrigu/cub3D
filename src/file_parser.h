@@ -6,7 +6,7 @@
 /*   By: algarrig <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/08/20 12:27:03 by algarrig          #+#    #+#             */
-/*   Updated: 2024/08/26 20:37:54 by algarrig         ###   ########.fr       */
+/*   Updated: 2024/08/28 15:20:27 by algarrig         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,5 +16,6 @@
 
 int			ft_parse_file(const char *path, t_map *map, t_config *config);
 t_player	ft_extract_player(const t_map *map);
+void		*ft_create_wall_texture(t_config *config);
 
 #endif /* !FILE_PARSER_H */

@@ -6,3 +6,4 @@ db_cub3d
 libft/libft.a
 minilibx-linux/libmlx.a
 .vscode/settings.json
+.vscode/launch.json

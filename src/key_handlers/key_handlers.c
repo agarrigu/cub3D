@@ -6,7 +6,7 @@
 /*   By: srodrigo <srodrigo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/08/27 18:54:01 by srodrigo          #+#    #+#             */
-/*   Updated: 2024/08/28 18:50:00 by srodrigo         ###   ########.fr       */
+/*   Updated: 2024/08/28 19:20:40 by srodrigo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@
 #include "../cleaners.h"
 #include "../key_handlers.h"
 #include "../utils.h"
-#include "../mlx.h"
+#include "../../minilibx-linux/mlx.h"
 
 int	ft_key_handler(int key, void *param)
 {

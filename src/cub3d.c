@@ -6,21 +6,29 @@
 /*   By: srodrigo <srodrigo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/08/20 13:49:29 by algarrig          #+#    #+#             */
-/*   Updated: 2024/08/28 19:04:38 by srodrigo         ###   ########.fr       */
+/*   Updated: 2024/08/29 10:46:01 by srodrigo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <stdlib.h>
-# include "../minilibx-linux/mlx.h"
+#include "../minilibx-linux/mlx.h"
 #include "cleaners.h"
 #include "file_parser.h"
 #include "ft.h"
 #include "internal_types.h"
 #include "key_handlers.h"
+#include "render.h"
 
-int	ft_render(void *param)
+static int	tf_render(void *param)
 {
-	(void) param;
+	t_hook_params	*hp;
+
+	hp = (t_hook_params *) param;
+	//ft_render_pov(hp);
+	ft_render_minimap(hp->img, hp->map);
+	// ft_render_player(hp->mlx->img, hp->player);
+	mlx_put_image_to_window(hp->mlx,
+		hp->win, hp->img, 0, 0);
 	return (0);
 }
 
@@ -28,7 +36,7 @@ static int	tf_loop(t_hook_params *hp)
 {
 	mlx_hook(hp->win, 17, 0L, mlx_loop_end, hp->mlx);
 	mlx_key_hook(hp->win, ft_key_handler, hp);
-	mlx_loop_hook(hp->mlx, ft_render, hp);
+	mlx_loop_hook(hp->mlx, tf_render, hp);
 	mlx_loop(hp->mlx);
 	return (0);
 }

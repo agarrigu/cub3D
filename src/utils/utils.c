@@ -6,7 +6,7 @@
 /*   By: srodrigo <srodrigo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/08/27 19:02:30 by srodrigo          #+#    #+#             */
-/*   Updated: 2024/08/29 17:14:39 by algarrig         ###   ########.fr       */
+/*   Updated: 2024/08/29 19:09:23 by srodrigo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,9 @@
 #include <stdint.h>
 #include <sys/time.h>
 #include <unistd.h>
+#include "../internal_types.h"
 #include "../key_handlers.h"
+
 
 float	ft_to_radians(float degrees)
 {

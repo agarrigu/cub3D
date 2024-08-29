@@ -6,7 +6,7 @@
 /*   By: srodrigo <srodrigo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/08/27 18:58:11 by srodrigo          #+#    #+#             */
-/*   Updated: 2024/08/29 17:15:31 by algarrig         ###   ########.fr       */
+/*   Updated: 2024/08/29 19:08:22 by srodrigo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,5 +24,6 @@ int	ft_key_handler(int key, void *param);
 int	ft_keypress_handler(int key, void *param);
 int	ft_keyrelease_handler(int key, void *param);
 int	ft_rotation(int key, void *param);
+int	ft_translation(int key, void *param);
 
 #endif /* !KEY_HANDLERS_H */

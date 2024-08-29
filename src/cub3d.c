@@ -3,22 +3,41 @@
 /*                                                        :::      ::::::::   */
 /*   cub3d.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: algarrig <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: srodrigo <srodrigo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/08/20 13:49:29 by algarrig          #+#    #+#             */
-/*   Updated: 2024/08/28 22:55:42 by algarrig         ###   ########.fr       */
+/*   Updated: 2024/08/29 13:47:24 by algarrig         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <stdlib.h>
+#include "../minilibx-linux/mlx.h"
 #include "cleaners.h"
 #include "file_parser.h"
 #include "ft.h"
 #include "internal_types.h"
+#include "key_handlers.h"
+#include "render.h"
+
+static int	tf_render(void *param)
+{
+	t_hook_params	*hp;
+
+	hp = (t_hook_params *) param;
+	//ft_render_pov(hp);
+	ft_render_minimap(hp->img, hp->map);
+	// ft_render_player(hp->mlx->img, hp->player);
+	mlx_put_image_to_window(hp->mlx,
+		hp->win, hp->img, 0, 0);
+	return (0);
+}
 
 static int	tf_loop(t_hook_params *hp)
 {
-	(void) hp;
+	mlx_hook(hp->win, 17, 0L, mlx_loop_end, hp->mlx);
+	mlx_key_hook(hp->win, ft_key_handler, hp);
+	mlx_loop_hook(hp->mlx, tf_render, hp);
+	mlx_loop(hp->mlx);
 	return (0);
 }
 
@@ -36,12 +55,16 @@ int	main(int argc, char **argv)
 	hp.player = ft_extract_player(&map);
 	hp.map = &map;
 	hp.mlx = mlx_init();
+	hp.win = mlx_new_window(hp.mlx, WIN_WIDTH, WIN_HEIGHT, "cub3d");
+	hp.img = mlx_new_image(hp.mlx, WIN_WIDTH, WIN_HEIGHT);
 	hp.wall_textures = ft_create_wall_texture(hp.mlx, &config);
 	hp.floor_color = config.floor_color;
 	hp.ceiling_color = config.ceiling_color;
 	ft_clean_config(&config);
 	tf_loop(&hp);
+	mlx_destroy_image(hp.mlx, hp.img);
 	mlx_destroy_image(hp.mlx, hp.wall_textures);
+	mlx_destroy_window(hp.mlx, hp.win);
 	(mlx_destroy_display(hp.mlx), free(hp.mlx));
 	ft_freesplit((char **)map.mapv);
 	return (0);

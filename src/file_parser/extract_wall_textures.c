@@ -6,7 +6,7 @@
 /*   By: algarrig <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/08/28 15:56:21 by algarrig          #+#    #+#             */
-/*   Updated: 2024/08/28 22:53:16 by algarrig         ###   ########.fr       */
+/*   Updated: 2024/08/29 13:40:57 by algarrig         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,7 @@ void	tf_copy_texture_to_img(t_img **walls, t_img *img)
 		wi = i / g_texture_wh;
 		ft_memcpy(img->data + (i * img->size_line),
 			walls[wi]->data + ((i - g_texture_wh * wi) * walls[wi]->size_line),
-			img->width * C3D_PIXEL_WIDTH);
+			img->width * g_texture_wh);
 		++i;
 	}
 }

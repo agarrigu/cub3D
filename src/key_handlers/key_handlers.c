@@ -6,7 +6,7 @@
 /*   By: srodrigo <srodrigo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/08/27 18:54:01 by srodrigo          #+#    #+#             */
-/*   Updated: 2024/08/29 19:02:48 by srodrigo         ###   ########.fr       */
+/*   Updated: 2024/08/29 19:43:33 by algarrig         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -89,7 +89,7 @@ int	ft_translation(int key, void *param)
 	t_hook_params	*hp;
 	float			rad;
 	t_coord			new_pos;
-	const float		move_offset = 0.2;
+	const float		move_offset = 0.1;
 
 	hp = (t_hook_params *) param;
 	if (key == XK_w)

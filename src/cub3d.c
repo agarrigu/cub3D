@@ -6,7 +6,7 @@
 /*   By: srodrigo <srodrigo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/08/20 13:49:29 by algarrig          #+#    #+#             */
-/*   Updated: 2024/08/29 19:06:35 by srodrigo         ###   ########.fr       */
+/*   Updated: 2024/08/29 19:50:59 by algarrig         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,11 +31,6 @@ static int	tf_render(void *param)
 	ft_render_player(hp->img, hp->player);
 	mlx_put_image_to_window(hp->mlx,
 		hp->win, hp->img, 0, 0);
-	// for debuging
-	char s[1024];
-	ft_bzero(s, sizeof(s));
-	sprintf(s, "player x: %f y: %f rad: %f", hp->player.position.x, hp->player.position.y, hp->player.rad);
-	mlx_string_put(hp->mlx, hp->win, 12, WIN_HEIGHT - 32, 0x00ffffff, s);
 	ft_usleep(16666);
 	return (0);
 }

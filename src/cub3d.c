@@ -6,7 +6,7 @@
 /*   By: srodrigo <srodrigo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/08/20 13:49:29 by algarrig          #+#    #+#             */
-/*   Updated: 2024/08/29 13:47:24 by algarrig         ###   ########.fr       */
+/*   Updated: 2024/08/29 17:17:39 by algarrig         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,24 +18,33 @@
 #include "internal_types.h"
 #include "key_handlers.h"
 #include "render.h"
+#include "utils.h"
 
 static int	tf_render(void *param)
 {
 	t_hook_params	*hp;
 
 	hp = (t_hook_params *) param;
+	ft_update_state(hp);
 	//ft_render_pov(hp);
 	ft_render_minimap(hp->img, hp->map);
 	// ft_render_player(hp->mlx->img, hp->player);
 	mlx_put_image_to_window(hp->mlx,
 		hp->win, hp->img, 0, 0);
+	// for debuging
+	char s[1024];
+	ft_bzero(s, sizeof(s));
+	sprintf(s, "player x: %f y: %f rad: %f", hp->player.position.x, hp->player.position.y, hp->player.rad);
+	mlx_string_put(hp->mlx, hp->win, 12, WIN_HEIGHT - 32, 0x00ffffff, s);
+	ft_usleep(16666);
 	return (0);
 }
 
 static int	tf_loop(t_hook_params *hp)
 {
 	mlx_hook(hp->win, 17, 0L, mlx_loop_end, hp->mlx);
-	mlx_key_hook(hp->win, ft_key_handler, hp);
+	mlx_hook(hp->win, KeyPress, KeyPressMask, ft_keypress_handler, hp);
+	mlx_hook(hp->win, KeyRelease, KeyReleaseMask, ft_keyrelease_handler, hp);
 	mlx_loop_hook(hp->mlx, tf_render, hp);
 	mlx_loop(hp->mlx);
 	return (0);

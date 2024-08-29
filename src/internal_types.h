@@ -6,16 +6,16 @@
 /*   By: srodrigo <srodrigo@student.42.fr>		  +#+  +:+	   +#+		*/
 /*												+#+#+#+#+#+   +#+		   */
 /*   Created: 2024/08/20 12:29:27 by algarrig		  #+#	#+#			 */
-/*   Updated: 2024/08/29 13:38:33 by algarrig         ###   ########.fr       */
+/*   Updated: 2024/08/29 16:33:53 by algarrig         ###   ########.fr       */
 /*																			*/
 /* ************************************************************************** */
 
 #ifndef INTERNAL_TYPES_H
 # define INTERNAL_TYPES_H
 # define C3D_BLOCK_SIZE 64
-# define C3D_PIXEL_WIDTH
-# define WIN_WIDTH		1680
-# define WIN_HEIGHT		993
+# define C3D_PIXEL_WIDTH 4
+# define WIN_WIDTH		1600
+# define WIN_HEIGHT		900
 # define FOV			60
 # include <stdint.h>
 # include <stdbool.h>
@@ -71,6 +71,7 @@ typedef struct s_hook_params
 	t_argb		floor_color;
 	t_argb		ceiling_color;
 	t_player	player;
+	uint8_t		key_is_down;
 }	t_hook_params;
 
 #endif /* !INTERNAL_TYPES_H */

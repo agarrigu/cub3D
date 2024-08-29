@@ -6,7 +6,7 @@
 /*   By: srodrigo <srodrigo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/08/27 19:02:30 by srodrigo          #+#    #+#             */
-/*   Updated: 2024/08/29 15:05:53 by algarrig         ###   ########.fr       */
+/*   Updated: 2024/08/29 17:14:39 by algarrig         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,25 +14,35 @@
 #include <stdint.h>
 #include <sys/time.h>
 #include <unistd.h>
+#include "../key_handlers.h"
 
 float	ft_to_radians(float degrees)
 {
 	return (degrees * M_PI / 180.0);
 }
 
-void	ft_msleep(uint32_t target_msec)
+void	ft_usleep(uint32_t target_usec)
 {
-	struct timeval	start;
-	struct timeval	curr;
-	uint64_t		start_msec;
-	uint64_t		curr_msec;
+	struct timeval	tim;
+	uint64_t		start_usec;
+	uint64_t		curr_usec;
 
-	gettimeofday(&start, NULL);
-	start_msec = start.tv_sec * 1000 + start.tv_usec / 1000;
-	curr_msec = start_msec;
-	while (curr_msec - start_msec < target_msec)
+	gettimeofday(&tim, NULL);
+	start_usec = tim.tv_sec * 1e6 + tim.tv_usec;
+	curr_usec = start_usec;
+	while (curr_usec - start_usec < target_usec)
 	{
-		gettimeofday(&curr, NULL);
-		curr_msec = curr.tv_sec * 1000 + start.tv_usec / 1000;
+		gettimeofday(&tim, NULL);
+		curr_usec = tim.tv_sec * 1e6 + tim.tv_usec;
 	}
+}
+
+void	ft_update_state(t_hook_params *hp)
+{
+	(void) (hp->key_is_down & KEY_MASK_RIGHT && ft_key_handler(XK_Right, hp));
+	(void) (hp->key_is_down & KEY_MASK_LEFT && ft_key_handler(XK_Left, hp));
+	(void) (hp->key_is_down & KEY_MASK_W && ft_key_handler(XK_w, hp));
+	(void) (hp->key_is_down & KEY_MASK_A && ft_key_handler(XK_a, hp));
+	(void) (hp->key_is_down & KEY_MASK_S && ft_key_handler(XK_s, hp));
+	(void) (hp->key_is_down & KEY_MASK_D && ft_key_handler(XK_d, hp));
 }

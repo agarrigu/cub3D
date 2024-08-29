@@ -6,14 +6,16 @@
 /*   By: srodrigo <srodrigo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/08/27 19:19:14 by srodrigo          #+#    #+#             */
-/*   Updated: 2024/08/29 11:08:07 by srodrigo         ###   ########.fr       */
+/*   Updated: 2024/08/29 18:50:18 by srodrigo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
+#include <math.h>
 #include "../../minilibx-linux/mlx_int.h"
 #include "../../minilibx-linux/mlx.h"
 #include "../internal_types.h"
 #include "../render.h"
+#include "../utils.h"
 
 // int	ft_render(void *param)
 // {
@@ -30,7 +32,7 @@
 
 void	ft_render_pov(t_hook_params *hp)
 {
-	draw_background(hp->img, 0x888888);
+	draw_background(hp->img, hp->ceiling_color);
 }
 
 void	ft_render_minimap(t_img *img, const t_map *map)
@@ -95,8 +97,22 @@ void	ft_draw_walls(t_img *img, const t_map *map, uint32_t colour)
 	}
 }
 
-void	ft_render_player(t_img *img, t_player *player)
+void	ft_render_player(t_img *img, const t_player player)
 {
-	(void) img; //
-	(void) player; //
+	t_pixel		a;
+	t_pixel		b;
+	t_pixel		c;
+
+	a.colour = 0xFF0000;
+	b.colour = 0xFFFFFF;
+	c.colour = 0xFFFFFF;
+	a.x = player.position.x * (1 << C3D_MAPBLOCK);
+	a.y = player.position.y * (1 << C3D_MAPBLOCK);
+	b.x = a.x + cosf(player.rad + ft_to_radians(+30)) * (1 << C3D_MAPBLOCK);
+	b.y = a.y + sinf(player.rad + ft_to_radians(+30)) * (1 << C3D_MAPBLOCK);
+	c.x = a.x + cosf(player.rad + ft_to_radians(-30)) * (1 << C3D_MAPBLOCK);
+	c.y = a.y + sinf(player.rad + ft_to_radians(-30)) * (1 << C3D_MAPBLOCK);
+	ft_render_line(img, a, b);
+	ft_render_line(img, a, c);
+	ft_render_line(img, b, c);
 }

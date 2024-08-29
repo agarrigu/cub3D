@@ -6,7 +6,7 @@
 /*   By: srodrigo <srodrigo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/08/20 13:49:29 by algarrig          #+#    #+#             */
-/*   Updated: 2024/08/29 17:17:39 by algarrig         ###   ########.fr       */
+/*   Updated: 2024/08/29 19:06:35 by srodrigo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,9 +26,9 @@ static int	tf_render(void *param)
 
 	hp = (t_hook_params *) param;
 	ft_update_state(hp);
-	//ft_render_pov(hp);
+	ft_render_pov(hp);
 	ft_render_minimap(hp->img, hp->map);
-	// ft_render_player(hp->mlx->img, hp->player);
+	ft_render_player(hp->img, hp->player);
 	mlx_put_image_to_window(hp->mlx,
 		hp->win, hp->img, 0, 0);
 	// for debuging

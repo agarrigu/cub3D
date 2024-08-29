@@ -6,7 +6,7 @@
 #    By: srodrigo <srodrigo@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/03/21 11:02:43 by algarrig          #+#    #+#              #
-#    Updated: 2024/08/29 13:33:38 by algarrig         ###   ########.fr        #
+#    Updated: 2024/08/29 18:58:16 by srodrigo         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -35,6 +35,7 @@ files = \
   render/render.c \
   render/render_grid.c \
   render/render_line.c \
+  render/bresenham.c \
   render/render_utils.c \
   utils/utils.c
 # mainfiles

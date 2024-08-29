@@ -6,7 +6,7 @@
 /*   By: srodrigo <srodrigo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/08/28 11:21:53 by srodrigo          #+#    #+#             */
-/*   Updated: 2024/08/29 13:48:15 by algarrig         ###   ########.fr       */
+/*   Updated: 2024/08/29 18:57:52 by srodrigo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,18 +15,18 @@
 
 void	draw_background(t_img *img, int colour)
 {
-	uint32_t	y;
-	t_line		line;
+	t_pixel		a;
+	t_pixel		b;
 
-	line.start.x = 0;
-	line.end.x = WIN_WIDTH - 1;
-	y = 0;
-	while (y < WIN_HEIGHT)
+	a.x = 0;
+	a.y = 0;
+	a.colour = colour;
+	b.x = WIN_WIDTH - 1;
+	while (a.y < WIN_HEIGHT)
 	{
-		line.start.y = y;
-		line.end.y = y;
-		ft_render_horizontal_line(img, line, colour);
-		y++;
+		b.y = a.y;
+		ft_render_horizontal_line(img, a, b);
+		a.y++;
 	}
 }
 

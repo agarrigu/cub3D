@@ -6,7 +6,7 @@
 /*   By: srodrigo <srodrigo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/08/27 18:54:01 by srodrigo          #+#    #+#             */
-/*   Updated: 2024/08/29 17:14:24 by algarrig         ###   ########.fr       */
+/*   Updated: 2024/08/29 19:02:48 by srodrigo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -88,6 +88,7 @@ int	ft_translation(int key, void *param)
 {
 	t_hook_params	*hp;
 	float			rad;
+	t_coord			new_pos;
 	const float		move_offset = 0.2;
 
 	hp = (t_hook_params *) param;
@@ -99,7 +100,12 @@ int	ft_translation(int key, void *param)
 		rad = hp->player.rad + ft_to_radians(180);
 	else if (key == XK_a)
 		rad = hp->player.rad + ft_to_radians(270);
-	hp->player.position.x += move_offset * cosf (rad);
-	hp->player.position.y += move_offset * sinf (rad);
+	new_pos.x = hp->player.position.x + move_offset * cosf (rad);
+	new_pos.y = hp->player.position.y + move_offset * sinf (rad);
+	if (hp->map->mapv[(int) new_pos.y][(int) new_pos.x] != '1')
+	{
+		hp->player.position.x = new_pos.x;
+		hp->player.position.y = new_pos.y;
+	}
 	return (0);
 }

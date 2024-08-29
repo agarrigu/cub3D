@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   file_parser.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: algarrig <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: srodrigo <srodrigo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/08/20 12:25:08 by algarrig          #+#    #+#             */
-/*   Updated: 2024/08/28 15:20:27 by algarrig         ###   ########.fr       */
+/*   Updated: 2024/08/29 18:48:53 by srodrigo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,11 +33,10 @@ t_player	ft_extract_player(const t_map *map)
 	while (flag && ++i < map->h)
 	{
 		j = 0;
-		while (flag && j < map->w)
+		while (flag && ++j < map->w)
 		{
 			if (ft_iscardir(map->mapv[i][j]))
 				flag = 0;
-			++j;
 		}
 	}
 	if (map->mapv[i][j] == 'S')
@@ -46,7 +45,7 @@ t_player	ft_extract_player(const t_map *map)
 		direction = M_PI;
 	else if (map->mapv[i][j] == 'N')
 		direction = (M_PI * 3) / 2;
-	return ((t_player){(t_coord){i + .5, j + .5}, direction});
+	return ((t_player){(t_coord){j + .5, i + .5}, direction});
 }
 
 static int	tf_parse_map(int fd, t_map *map)

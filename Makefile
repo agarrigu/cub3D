@@ -6,7 +6,7 @@
 #    By: srodrigo <srodrigo@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/03/21 11:02:43 by algarrig          #+#    #+#              #
-#    Updated: 2024/08/29 18:58:16 by srodrigo         ###   ########.fr        #
+#    Updated: 2024/09/01 17:17:54 by srodrigo         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -33,10 +33,14 @@ files = \
   file_parser/file_parser_map_util_util.c \
   key_handlers/key_handlers.c \
   render/render.c \
+  render/render_pov.c \
   render/render_grid.c \
   render/render_line.c \
   render/bresenham.c \
   render/render_utils.c \
+  render/ray.c \
+  render/dda.c \
+  render/render_pov_column.c \
   utils/utils.c
 # mainfiles
 

@@ -6,7 +6,7 @@
 /*   By: srodrigo <srodrigo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/08/27 19:19:14 by srodrigo          #+#    #+#             */
-/*   Updated: 2024/08/29 18:50:18 by srodrigo         ###   ########.fr       */
+/*   Updated: 2024/09/01 13:09:28 by srodrigo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,22 +17,37 @@
 #include "../render.h"
 #include "../utils.h"
 
-// int	ft_render(void *param)
-// {
-// 	t_hook_params	*hp;
-
-// 	hp = (t_hook_params *) param;
-// 	ft_render_pov(hp);
-// 	ft_render_minimap(hp->img, hp->map);
-// 	// ft_render_player(hp->mlx->img, hp->player);
-// 	mlx_put_image_to_window(hp->mlx,
-// 		hp->win, hp->img, 0, 0);
-// 	return (0);
-// }
-
 void	ft_render_pov(t_hook_params *hp)
 {
-	draw_background(hp->img, hp->ceiling_color);
+	t_camera	camera;
+	t_ray		ray;
+	t_ray_step	hit;
+	int			i;
+
+	camera.plane_vector_modulus = tanf(ft_to_radians(FOV / 2.0));
+	camera.height_ratio = WIN_WIDTH / camera.plane_vector_modulus;
+	camera.dir.x = cosf(hp->player.rad);
+	camera.dir.y = sinf(hp->player.rad);
+	camera.plane_dir.x = camera.plane_vector_modulus
+		* cosf(hp->player.rad + ft_to_radians(+90));
+	camera.plane_dir.y = camera.plane_vector_modulus
+		* sinf(hp->player.rad + ft_to_radians(+90));
+	i = 0;
+	while (i < WIN_WIDTH)
+	{
+		// DEBUG
+		if (i == 0)
+			printf(" ");
+		if (i == WIN_WIDTH >> 1)
+			printf(" ");
+		if (i == WIN_WIDTH - 1)
+			printf(" ");
+		// !DEBUG
+		ray = ft_get_next_ray(camera, hp->player.position);
+		hit = ft_dda(ray, hp);
+		ft_render_pov_column(camera, hit, hp);
+		i++;
+	}
 }
 
 void	ft_render_minimap(t_img *img, const t_map *map)

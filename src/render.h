@@ -6,7 +6,7 @@
 /*   By: srodrigo <srodrigo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/08/27 19:19:29 by srodrigo          #+#    #+#             */
-/*   Updated: 2024/09/01 18:55:57 by algarrig         ###   ########.fr       */
+/*   Updated: 2024/09/01 21:32:55 by algarrig         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,6 +17,8 @@
 # include "internal_types.h"
 # define C3D_MAPBLOCK	4
 
+static const unsigned int	g_mapblock = 1 << C3D_MAPBLOCK;
+
 typedef enum e_side
 {
 	NORTH,
@@ -25,9 +27,9 @@ typedef enum e_side
 	WEST,
 }	t_side;
 
-typedef t_coord	t_vector;
-typedef t_coord	t_increment;
-typedef t_coord	t_distance;
+typedef t_coord				t_vector;
+typedef t_coord				t_increment;
+typedef t_coord				t_distance;
 
 typedef struct s_ray_step
 {
@@ -122,6 +124,9 @@ void		ft_render_wall(t_img *img, uint32_t start,
 void		ft_render_floor(t_img *img, uint32_t x,
 				uint32_t start, u_int32_t colour);
 
+// darken_grid_area
+void		ft_darken_minimap_area(t_img *img, const t_map *map);
+
 // render_grid
 void		ft_render_top(t_img *img, u_int32_t x,
 				u_int32_t y, uint32_t colour);
@@ -148,6 +153,5 @@ int			get_colour(int colour, t_gradient gradient, int step);
 void		draw_background(t_img *img, int colour);
 void		ft_put_pixel_image(t_img *img, int x, int y, int colour);
 t_grid		ft_get_map_grid(t_coord position);
-t_argb		ft_down_shift_color(t_argb color, int shift);
 
 #endif /* !RENDER_H */

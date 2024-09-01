@@ -6,7 +6,7 @@
 /*   By: srodrigo <srodrigo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/08/27 19:19:29 by srodrigo          #+#    #+#             */
-/*   Updated: 2024/09/01 17:33:54 by srodrigo         ###   ########.fr       */
+/*   Updated: 2024/09/01 18:07:24 by srodrigo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -115,9 +115,12 @@ t_ray_step	ft_get_hit_x(t_ray ray, t_coord position);
 t_ray_step	ft_get_hit_y(t_ray ray, t_coord position);
 
 // render pov column
-void		ft_render_ceiling(t_img *img, uint32_t x, uint32_t end, u_int32_t colour);
-void		ft_render_wall(t_img *img, uint32_t x, uint32_t start, u_int32_t end, t_side side);
-void		ft_render_floor(t_img *img, uint32_t x, uint32_t start, u_int32_t colour);
+void		ft_render_ceiling(t_img *img, uint32_t x,
+				uint32_t end, u_int32_t colour);
+void		ft_render_wall(t_img *img, uint32_t start,
+				u_int32_t end, t_side side);
+void		ft_render_floor(t_img *img, uint32_t x,
+				uint32_t start, u_int32_t colour);
 
 // render_grid
 void		ft_render_top(t_img *img, u_int32_t x,

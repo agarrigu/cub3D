@@ -6,7 +6,7 @@
 /*   By: srodrigo <srodrigo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/08/29 19:57:28 by srodrigo          #+#    #+#             */
-/*   Updated: 2024/09/01 17:52:06 by srodrigo         ###   ########.fr       */
+/*   Updated: 2024/09/01 18:03:53 by srodrigo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,7 +64,7 @@ void	ft_render_pov_column(t_camera camera, t_ray_step hit, t_hook_params *hp)
 		wall_bottom = WIN_HEIGHT - 1;
 	if (wall_top > 0)
 		ft_render_ceiling(hp->img, i, wall_top - 1, hp->ceiling_color);
-	ft_render_wall(hp->img, i, wall_top, wall_bottom, hit.side);
+	ft_render_wall(hp->img, wall_top, wall_bottom, hit.side);
 	if (wall_bottom < WIN_HEIGHT - 1)
 		ft_render_floor(hp->img, i, wall_bottom - 1, hp->floor_color);
 	i++;

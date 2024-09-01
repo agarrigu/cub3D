@@ -6,7 +6,7 @@
 /*   By: srodrigo <srodrigo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/08/28 11:21:53 by srodrigo          #+#    #+#             */
-/*   Updated: 2024/08/29 18:57:52 by srodrigo         ###   ########.fr       */
+/*   Updated: 2024/09/01 18:40:27 by algarrig         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,4 +52,14 @@ void	ft_put_pixel_image(t_img *img, int x, int y, int colour)
 
 	offset = (img->size_line * y) + (x * (img->bpp / 8));
 	*((unsigned int *)(offset + img->data)) = colour;
+}
+
+t_argb	ft_down_shift_color(t_argb color, int shift)
+{
+	t_argb	mask;
+
+	color >>= shift;
+	mask = 0xff >> shift;
+	color &= mask | (mask << 8) | (mask << 16);
+	return (color);
 }

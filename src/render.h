@@ -6,7 +6,7 @@
 /*   By: srodrigo <srodrigo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/08/27 19:19:29 by srodrigo          #+#    #+#             */
-/*   Updated: 2024/08/29 17:25:52 by srodrigo         ###   ########.fr       */
+/*   Updated: 2024/09/01 18:40:18 by algarrig         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -73,5 +73,6 @@ int		get_colour(int colour, t_gradient gradient, int step);
 // render_utils
 void	draw_background(t_img *img, int colour);
 void	ft_put_pixel_image(t_img *img, int x, int y, int colour);
+t_argb	ft_down_shift_color(t_argb color, int shift);
 
 #endif /* !RENDER_H */

@@ -6,7 +6,7 @@
 /*   By: srodrigo <srodrigo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/08/27 19:19:29 by srodrigo          #+#    #+#             */
-/*   Updated: 2024/09/02 16:50:04 by srodrigo         ###   ########.fr       */
+/*   Updated: 2024/09/02 17:21:52 by srodrigo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,6 +16,8 @@
 # include "../minilibx-linux/mlx_int.h"
 # include "internal_types.h"
 # define C3D_MAPBLOCK	4
+# define MAP_COLOUR		0xffffff
+# define GRID_COLOUR	0xf0f8ff
 
 static const unsigned int	g_mapblock = 1 << C3D_MAPBLOCK;
 
@@ -27,9 +29,9 @@ typedef enum e_side
 	WEST,
 }	t_side;
 
-typedef t_coord	t_vector;
-typedef t_coord	t_increment;
-typedef t_coord	t_distance;
+typedef t_coord				t_vector;
+typedef t_coord				t_increment;
+typedef t_coord				t_distance;
 
 typedef struct s_wall
 {
@@ -141,6 +143,9 @@ void		ft_render_bottom(t_img *img, u_int32_t x,
 				u_int32_t y, t_argb colour);
 void		ft_render_left(t_img *img, u_int32_t x,
 				u_int32_t y, t_argb colour);
+
+// render_grid_bg
+void		ft_darken_minimap_area(t_img *img, const t_map *map);
 
 // render_line
 void		ft_render_horizontal_line(t_img *img, t_pixel a, t_pixel b);

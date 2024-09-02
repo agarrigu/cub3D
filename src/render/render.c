@@ -6,7 +6,7 @@
 /*   By: srodrigo <srodrigo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/08/27 19:19:14 by srodrigo          #+#    #+#             */
-/*   Updated: 2024/09/01 19:04:57 by algarrig         ###   ########.fr       */
+/*   Updated: 2024/09/02 16:52:57 by srodrigo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,14 +35,6 @@ void	ft_render_pov(t_hook_params *hp)
 	i = 0;
 	while (i < WIN_WIDTH)
 	{
-		// DEBUG
-		if (i == 0)
-			printf(" ");
-		if (i == WIN_WIDTH >> 1)
-			printf(" ");
-		if (i == WIN_WIDTH - 1)
-			printf(" ");
-		// !DEBUG
 		ray = ft_get_next_ray(camera, hp->player.position);
 		hit = ft_dda(ray, hp);
 		ft_render_pov_column(camera, hit, hp);
@@ -54,7 +46,7 @@ void	ft_render_minimap(t_img *img, const t_map *map)
 {
 	ft_darken_minimap_area(img, map);
 	ft_render_grid(img, map, 0x810202);
-	ft_draw_walls(img, map, 0xFFFFFF);
+	ft_render_walls(img, map, 0xFFFFFF);
 }
 
 void	ft_render_grid(t_img *img, const t_map *map, uint32_t colour)
@@ -85,7 +77,7 @@ void	ft_render_grid(t_img *img, const t_map *map, uint32_t colour)
 	}
 }
 
-void	ft_draw_walls(t_img *img, const t_map *map, uint32_t colour)
+void	ft_render_walls(t_img *img, const t_map *map, uint32_t colour)
 {
 	uint32_t	y;
 	uint32_t	x;

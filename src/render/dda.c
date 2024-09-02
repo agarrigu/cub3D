@@ -6,7 +6,7 @@
 /*   By: srodrigo <srodrigo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/09/01 11:31:07 by srodrigo          #+#    #+#             */
-/*   Updated: 2024/09/01 11:31:47 by srodrigo         ###   ########.fr       */
+/*   Updated: 2024/09/02 13:17:16 by srodrigo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,16 +32,16 @@ t_ray_step	ft_get_hit_x(t_ray ray, t_coord position)
 	t_ray_step	hit;
 
 	hit.distance = ray.step.x;
-	ray.grid.x -= ray.increment.x;
-	hit.x_texture = position.y + (ray.grid.x - position.x) * ray.slope;
+	if (ray.increment.x == 1)
+		hit.x_texture
+			= position.y + (ray.grid.x + 1.0 - position.x) * ray.slope;
+	else
+		hit.x_texture = position.y + (ray.grid.x - position.x) * ray.slope;
 	hit.x_texture = fmodf(hit.x_texture, 1.0);
 	if (ray.increment.x == 1)
 		hit.side = EAST;
 	else
-	{
 		hit.side = WEST;
-		hit.x_texture = 1.0 - hit.x_texture;
-	}
 	return (hit);
 }
 
@@ -50,14 +50,14 @@ t_ray_step	ft_get_hit_y(t_ray ray, t_coord position)
 	t_ray_step	hit;
 
 	hit.distance = ray.step.y;
-	ray.grid.y -= ray.increment.y;
-	hit.x_texture = position.x + (ray.grid.y - position.y) / ray.slope;
+	if (ray.increment.y == 1)
+		hit.x_texture
+			= position.x + (ray.grid.y + 1.0 - position.y) / ray.slope;
+	else
+		hit.x_texture = position.x + (ray.grid.y - position.y) / ray.slope;
 	hit.x_texture = fmodf(hit.x_texture, 1.0);
 	if (ray.increment.y == 1)
-	{
 		hit.side = SOUTH;
-		hit.x_texture = 1.0 - hit.x_texture;
-	}
 	else
 		hit.side = NORTH;
 	return (hit);

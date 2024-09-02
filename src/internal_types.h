@@ -12,11 +12,10 @@
 
 #ifndef INTERNAL_TYPES_H
 # define INTERNAL_TYPES_H
-# define C3D_BLOCK_SIZE 64
 # define C3D_PIXEL_WIDTH 4
 # define WIN_WIDTH		1600
 # define WIN_HEIGHT		900
-# define FOV			60
+# define FOV			66
 # include <stdint.h>
 # include <stdbool.h>
 # include "../minilibx-linux/mlx.h"

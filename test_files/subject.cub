@@ -3,8 +3,8 @@ SO ./textures/sur.xpm
 WE ./textures/oeste.xpm
 EA ./textures/este.xpm
 
-F 220,100,0
-C 225,30,0
+F 209, 204, 185
+C 229,223, 202
 
         1111111111111111111111111
         1000000000110000000000001

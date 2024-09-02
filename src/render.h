@@ -6,7 +6,7 @@
 /*   By: srodrigo <srodrigo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/08/27 19:19:29 by srodrigo          #+#    #+#             */
-/*   Updated: 2024/09/02 17:21:52 by srodrigo         ###   ########.fr       */
+/*   Updated: 2024/09/02 17:25:51 by srodrigo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,7 @@
 # include "internal_types.h"
 # define C3D_MAPBLOCK	4
 # define MAP_COLOUR		0xffffff
-# define GRID_COLOUR	0xf0f8ff
+# define GRID_COLOUR	0x7b68ee
 
 static const unsigned int	g_mapblock = 1 << C3D_MAPBLOCK;
 

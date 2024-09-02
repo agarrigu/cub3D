@@ -7,3 +7,5 @@ libft/libft.a
 minilibx-linux/libmlx.a
 .vscode/settings.json
 .vscode/launch.json
+debug.c
+test_files/debug.cub

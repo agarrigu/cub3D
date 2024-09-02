@@ -6,7 +6,7 @@
 /*   By: srodrigo <srodrigo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/08/20 12:25:08 by algarrig          #+#    #+#             */
-/*   Updated: 2024/08/29 18:48:53 by srodrigo         ###   ########.fr       */
+/*   Updated: 2024/09/02 17:10:42 by algarrig         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -106,6 +106,8 @@ int	ft_parse_file(const char *path, t_map *map, t_config *config)
 
 	ft_bzero(config, sizeof(*config));
 	ft_bzero(map, sizeof(*map));
+	if (ft_strlen(path) < 5 || ft_strcmp(".cub", path + ft_strlen(path) - 4))
+		return (ft_putstr_fd("Error\nArgument must be .cub file\n", 2), -1);
 	ret = 0;
 	fd = open(path, O_RDONLY);
 	if (-1 == fd)

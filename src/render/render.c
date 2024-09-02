@@ -6,7 +6,7 @@
 /*   By: srodrigo <srodrigo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/08/27 19:19:14 by srodrigo          #+#    #+#             */
-/*   Updated: 2024/09/02 17:09:35 by srodrigo         ###   ########.fr       */
+/*   Updated: 2024/09/02 17:29:24 by algarrig         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,7 +45,6 @@ void	ft_render_pov(t_hook_params *hp)
 void	ft_render_minimap(t_img *img, const t_map *map)
 {
 	ft_darken_minimap_area(img, map);
-	ft_render_grid(img, map, GRID_COLOUR);
 	ft_render_walls(img, map, MAP_COLOUR);
 }
 

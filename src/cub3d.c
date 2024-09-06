@@ -6,7 +6,7 @@
 /*   By: srodrigo <srodrigo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/08/20 13:49:29 by algarrig          #+#    #+#             */
-/*   Updated: 2024/09/02 21:29:34 by srodrigo         ###   ########.fr       */
+/*   Updated: 2024/09/06 11:41:26 by srodrigo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,16 +56,16 @@ static void	tf_initialize_mlx(t_hook_params *hp, t_config *config)
 {
 	hp->mlx = mlx_init();
 	if (hp->mlx == NULL)
-		tf_error_and_clean("Error creating the display", hp);
+		tf_error_and_clean("Error\nWhile creating the display\n", hp);
 	hp->img = mlx_new_image(hp->mlx, WIN_WIDTH, WIN_HEIGHT);
 	if (hp->img == NULL)
-		tf_error_and_clean("Error creating the image", hp);
+		tf_error_and_clean("Error\nWhile creating the image\n", hp);
 	hp->wall_textures = ft_create_wall_texture(hp->mlx, config);
 	if (hp->wall_textures == NULL)
-		tf_error_and_clean("Error creating the textures", hp);
+		tf_error_and_clean("Error\nWhile creating the textures\n", hp);
 	hp->win = mlx_new_window(hp->mlx, WIN_WIDTH, WIN_HEIGHT, "cub3d");
 	if (hp->win == NULL)
-		tf_error_and_clean("Error creating the window", hp);
+		tf_error_and_clean("Error\nWhile creating the window\n", hp);
 }
 
 int	main(int argc, char **argv)

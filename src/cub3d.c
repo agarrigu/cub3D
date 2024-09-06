@@ -6,7 +6,7 @@
 /*   By: srodrigo <srodrigo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/08/20 13:49:29 by algarrig          #+#    #+#             */
-/*   Updated: 2024/09/02 18:00:53 by srodrigo         ###   ########.fr       */
+/*   Updated: 2024/09/02 21:29:34 by srodrigo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,13 +19,6 @@
 #include "key_handlers.h"
 #include "render.h"
 #include "utils.h"
-
-static void	tf_error_and_clean(char *str, t_hook_params *hp)
-{
-	ft_putstr_fd(str, STDERR_FILENO);
-	ft_clean (hp);
-	exit (EXIT_FAILURE);
-}
 
 static int	tf_render(void *param)
 {
@@ -52,6 +45,29 @@ static int	tf_loop(t_hook_params *hp)
 	return (0);
 }
 
+static void	tf_error_and_clean(char *str, t_hook_params *hp)
+{
+	ft_putstr_fd(str, STDERR_FILENO);
+	ft_clean (hp);
+	exit (EXIT_FAILURE);
+}
+
+static void	tf_initialize_mlx(t_hook_params *hp, t_config *config)
+{
+	hp->mlx = mlx_init();
+	if (hp->mlx == NULL)
+		tf_error_and_clean("Error creating the display", hp);
+	hp->img = mlx_new_image(hp->mlx, WIN_WIDTH, WIN_HEIGHT);
+	if (hp->img == NULL)
+		tf_error_and_clean("Error creating the image", hp);
+	hp->wall_textures = ft_create_wall_texture(hp->mlx, config);
+	if (hp->wall_textures == NULL)
+		tf_error_and_clean("Error creating the textures", hp);
+	hp->win = mlx_new_window(hp->mlx, WIN_WIDTH, WIN_HEIGHT, "cub3d");
+	if (hp->win == NULL)
+		tf_error_and_clean("Error creating the window", hp);
+}
+
 int	main(int argc, char **argv)
 {
 	t_config		config;
@@ -65,18 +81,11 @@ int	main(int argc, char **argv)
 	ft_bzero(&hp, sizeof(hp));
 	hp.player = ft_extract_player(&map);
 	hp.map = &map;
-	hp.mlx = mlx_init();
-	if (hp.mlx == NULL)
-		tf_error_and_clean("Error creating the display", &hp);
-	hp.win = mlx_new_window(hp.mlx, WIN_WIDTH, WIN_HEIGHT, "cub3d");
-	if (hp.win == NULL)
-		tf_error_and_clean("Error creating the window", &hp);
-	hp.img = mlx_new_image(hp.mlx, WIN_WIDTH, WIN_HEIGHT);
-	if (hp.img == NULL)
-		tf_error_and_clean("Error creating the image", &hp);
-	hp.wall_textures = ft_create_wall_texture(hp.mlx, &config);
 	hp.floor_color = config.floor_color;
 	hp.ceiling_color = config.ceiling_color;
-	(ft_clean_config(&config), tf_loop(&hp), ft_clean(&hp));
+	ft_clean_config(&config);
+	tf_initialize_mlx(&hp, &config);
+	tf_loop(&hp);
+	ft_clean(&hp);
 	return (0);
 }

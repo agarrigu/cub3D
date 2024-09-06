@@ -6,7 +6,7 @@
 /*   By: srodrigo <srodrigo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/08/20 21:33:52 by algarrig          #+#    #+#             */
-/*   Updated: 2024/09/02 17:58:35 by srodrigo         ###   ########.fr       */
+/*   Updated: 2024/09/02 21:31:23 by srodrigo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,6 +36,7 @@ void	ft_clean(t_hook_params *hp)
 		mlx_destroy_window(hp->mlx, hp->win);
 	if (hp->mlx)
 		(mlx_destroy_display(hp->mlx), free(hp->mlx));
-	ft_freesplit((char **)hp->map->mapv);
+	if (hp->map->mapv)
+		ft_freesplit((char **)hp->map->mapv);
 	exit(0);
 }

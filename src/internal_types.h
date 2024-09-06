@@ -6,7 +6,7 @@
 /*   By: srodrigo <srodrigo@student.42.fr>		  +#+  +:+	   +#+		*/
 /*												+#+#+#+#+#+   +#+		   */
 /*   Created: 2024/08/20 12:29:27 by algarrig		  #+#	#+#			 */
-/*   Updated: 2024/08/29 16:33:53 by algarrig         ###   ########.fr       */
+/*   Updated: 2024/09/06 12:13:12 by algarrig         ###   ########.fr       */
 /*																			*/
 /* ************************************************************************** */
 
@@ -67,6 +67,7 @@ typedef struct s_hook_params
 	t_img		*img;
 	t_img		*wall_textures;
 	t_map		*map;
+	t_config	*config;
 	t_argb		floor_color;
 	t_argb		ceiling_color;
 	t_player	player;

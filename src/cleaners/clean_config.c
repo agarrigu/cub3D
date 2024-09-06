@@ -6,7 +6,7 @@
 /*   By: srodrigo <srodrigo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/08/20 21:33:52 by algarrig          #+#    #+#             */
-/*   Updated: 2024/09/02 21:31:23 by srodrigo         ###   ########.fr       */
+/*   Updated: 2024/09/06 12:23:57 by algarrig         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,6 +28,8 @@ void	ft_clean_config(t_config *config)
 
 void	ft_clean(t_hook_params *hp)
 {
+	if (hp->config)
+		ft_clean_config(hp->config);
 	if (hp->img)
 		mlx_destroy_image(hp->mlx, hp->img);
 	if (hp->wall_textures)
@@ -38,5 +40,4 @@ void	ft_clean(t_hook_params *hp)
 		(mlx_destroy_display(hp->mlx), free(hp->mlx));
 	if (hp->map->mapv)
 		ft_freesplit((char **)hp->map->mapv);
-	exit(0);
 }
